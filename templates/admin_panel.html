@@ -188,43 +188,83 @@
         </div>
         {% endif %}
 
-        <!-- RECENT ORDERS & QUICK ACTIONS -->
-        <div class="dashboard-grid">
-            <div class="recent-orders-card">
-                <div class="card-header">
-                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Orders</h3>
-                    <a href="{{ url_for('admin_orders_tab') }}" class="view-all-btn">View All</a>
+        <!-- RECENT ORDERS & QUICK ACTIONS (UPDATED PREMIUM DESIGN) -->
+        <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px;">
+            
+            <!-- RECENT ORDERS -->
+            <div class="dashboard-section-card" style="padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); background: #fff;">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #f0f0f0;">
+                    <h3 style="margin: 0; font-size: 18px; font-family: 'Playfair Display', serif; color: #1a1a1a;"><i class="fa-solid fa-clock-rotate-left" style="color: #c9a961;"></i> Recent Orders</h3>
+                    <a href="{{ url_for('admin_orders_tab') }}" style="font-size: 12px; font-weight: 600; color: #c9a961; text-decoration: none; text-transform: uppercase; letter-spacing: 1px;">View All <i class="fa-solid fa-arrow-right" style="font-size: 10px; margin-left: 3px;"></i></a>
                 </div>
+                
                 {% if recent_orders %}
-                    <div class="recent-orders-list">
+                    <div class="recent-orders-list" style="display: flex; flex-direction: column; gap: 12px;">
                         {% for order in recent_orders %}
-                            <div class="recent-order-item">
-                                <div class="order-info">
-                                    <span class="order-id">#{{ order.id }}</span>
-                                    <span class="order-customer">{{ order.user.full_name if order.user else 'Deleted User' }}</span>
+                            <div class="recent-order-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: #faf8f5; border-radius: 8px; border: 1px solid #e8e2d9; transition: all 0.3s ease;">
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    <span style="font-weight: 700; font-size: 14px; color: #1a1a1a;">Order #{{ order.id }}</span>
+                                    <span style="font-size: 12px; color: #777;"><i class="fa-solid fa-user" style="font-size: 10px; margin-right: 4px;"></i>{{ order.user.full_name if order.user else 'Deleted User' }}</span>
                                 </div>
-                                <div class="order-meta">
-                                    <span class="order-total">₹{{ order.total_amount|inr }}</span>
-                                    <span class="order-status {{ order.status }}">{{ order.status }}</span>
+                                <div style="text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+                                    <span style="font-weight: 700; font-size: 15px; color: #c9a961;">₹{{ order.total_amount|inr }}</span>
+                                    <span class="order-status {{ order.status }}" style="font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; 
+                                    {% if order.status == 'delivered' %}background: #d4edda; color: #155724;
+                                    {% elif order.status == 'cancelled' %}background: #f8d7da; color: #721c24;
+                                    {% elif order.status == 'returned' or order.status == 'return_requested' %}background: #fff3cd; color: #856404;
+                                    {% elif order.status == 'processing' %}background: #cce5ff; color: #004085;
+                                    {% else %}background: #e2e3e5; color: #383d41;{% endif %}">
+                                        {{ order.status }}
+                                    </span>
                                 </div>
                             </div>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <p class="no-data">No recent orders.</p>
+                    <div style="text-align: center; padding: 30px 0; color: #999;">
+                        <i class="fa-solid fa-box-open" style="font-size: 30px; margin-bottom: 10px; opacity: 0.5;"></i>
+                        <p style="font-size: 13px;">No recent orders yet.</p>
+                    </div>
                 {% endif %}
             </div>
 
-            <div class="quick-actions-card">
-                <div class="card-header"><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3></div>
-                <div class="quick-actions-list">
-                    <a href="{{ url_for('admin_orders_tab') }}" class="quick-action-btn"><i class="fa-solid fa-box"></i> Manage Orders</a>
-                    <a href="{{ url_for('admin_products_tab') }}" class="quick-action-btn"><i class="fa-solid fa-tags"></i> Manage Products</a>
-                    <a href="{{ url_for('admin_users_tab') }}" class="quick-action-btn"><i class="fa-solid fa-users"></i> Manage Users</a>
-                    <a href="{{ url_for('admin_add_coupon') }}" class="quick-action-btn"><i class="fa-solid fa-ticket"></i> Add Coupon</a>
-                    <a href="{{ url_for('admin_add_product') }}" class="quick-action-btn"><i class="fa-solid fa-plus"></i> Add New Product</a>
+            <!-- QUICK ACTIONS -->
+            <div class="dashboard-section-card" style="padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); background: #fff;">
+                <div class="card-header" style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #f0f0f0;">
+                    <h3 style="margin: 0; font-size: 18px; font-family: 'Playfair Display', serif; color: #1a1a1a;"><i class="fa-solid fa-bolt" style="color: #c9a961;"></i> Quick Actions</h3>
+                </div>
+                
+                <div class="quick-actions-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <a href="{{ url_for('admin_orders_tab') }}" class="quick-action-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; background: #faf8f5; border: 1px solid #e8e2d9; border-radius: 8px; text-decoration: none; color: #1a1a1a; transition: all 0.3s ease; gap: 10px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e3f2fd; color: #1e88e5; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 600;">Manage Orders</span>
+                    </a>
+                    
+                    <a href="{{ url_for('admin_products_tab') }}" class="quick-action-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; background: #faf8f5; border: 1px solid #e8e2d9; border-radius: 8px; text-decoration: none; color: #1a1a1a; transition: all 0.3s ease; gap: 10px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e8f5e9; color: #43a047; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 600;">Products</span>
+                    </a>
+
+                    <a href="{{ url_for('admin_users_tab') }}" class="quick-action-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; background: #faf8f5; border: 1px solid #e8e2d9; border-radius: 8px; text-decoration: none; color: #1a1a1a; transition: all 0.3s ease; gap: 10px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #fff3e0; color: #fb8c00; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 600;">Users</span>
+                    </a>
+
+                    <a href="{{ url_for('admin_add_product') }}" class="quick-action-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 10px; background: #faf8f5; border: 1px solid #e8e2d9; border-radius: 8px; text-decoration: none; color: #1a1a1a; transition: all 0.3s ease; gap: 10px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #fce4ec; color: #d81b60; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 600;">Add Product</span>
+                    </a>
                 </div>
             </div>
+
         </div>
 
         <!-- RECENT SIGNUPS -->
@@ -354,7 +394,6 @@
                                             <option value="shipped" {% if order.status == 'shipped' %}selected{% endif %}>🚚 Shipped</option>
                                             <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>✅ Delivered</option>
                                             
-                                            <!-- ✅ NEW: Return Options Added -->
                                             <option value="return_requested" {% if order.status == 'return_requested' %}selected{% endif %}>🔄 Return Requested</option>
                                             <option value="returned" {% if order.status == 'returned' %}selected{% endif %}>📦 Returned</option>
                                             <option value="refunded" {% if order.status == 'refunded' %}selected{% endif %}>💰 Refunded</option>
