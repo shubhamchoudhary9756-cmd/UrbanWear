@@ -167,7 +167,8 @@ def product_image_filter(image_path):
     if "cloudinary.com" in image_path and "/upload/" in image_path:
         parts = image_path.split("/upload/", 1)
         if len(parts) == 2:
-            return f"{parts[0]}/upload/q_auto,f_auto,w_800/{parts[1]}"
+            # ✅ Point 3: w_300 kiya taaki chhoti image load ho
+            return f"{parts[0]}/upload/q_auto,f_auto,w_300/{parts[1]}"
         return image_path
     if image_path.startswith('http://') or image_path.startswith('https://'):
         return image_path
@@ -704,6 +705,7 @@ def create_payment_order():
         if not order: return jsonify({"error": "Order not found"}), 404
         if order.user_id != current_user.id: return jsonify({"error": "Unauthorized"}), 403
         if order.payment_status == "paid": return jsonify({"error": "Already paid"}), 400
+        if order.status == "cancelled": return jsonify({"error": "This order is cancelled. Please place a new order."}), 400
         amount_paise = int(round(order.total_amount * 100))
         if amount_paise <= 0: return jsonify({"error": "Invalid amount"}), 400
         razorpay_order = razorpay_client.order.create({"amount": amount_paise, "currency": "INR", "receipt": f"receipt_{order.id}", "payment_capture": 1})
@@ -728,6 +730,11 @@ def verify_payment():
         if order.user_id != current_user.id: return jsonify({"error": "Unauthorized"}), 403
         if order.razorpay_order_id != razorpay_order_id: return jsonify({"error": "Order mismatch"}), 400
         if order.payment_status == "paid": return jsonify({"status": "success", "already_paid": True})
+        if order.status == "cancelled":
+            # Paisa kat gaya par order cancel hai: record rakho, manual refund karna hai
+            order.payment_id = razorpay_payment_id; order.payment_status = "paid"; db.session.commit()
+            print(f"REFUND NEEDED: order {order.id}, payment {razorpay_payment_id}")
+            return jsonify({"status": "refund_needed", "payment_id": razorpay_payment_id})
         order.payment_id = razorpay_payment_id; order.payment_status = "paid"; order.status = "processing"; db.session.commit()
         try: send_payment_success_email(order, current_user)
         except Exception as e: print(f"Payment success email error: {e}")
@@ -736,25 +743,6 @@ def verify_payment():
         db.session.rollback(); return jsonify({"status": "failed", "error": "Signature verification failed"}), 400
     except Exception as e:
         db.session.rollback(); print(f"Payment Verify Error: {e}"); return jsonify({"status": "failed", "error": "Verification failed"}), 500
-
-@app.route("/payment/failed/<int:order_id>", methods=["POST"])
-@login_required
-@csrf.exempt
-@limiter.limit("20 per minute")
-def payment_failed(order_id):
-    try:
-        order = db.session.get(Order, order_id)
-        if not order: return jsonify({"error": "Order not found"}), 404
-        if order.user_id != current_user.id: return jsonify({"error": "Unauthorized"}), 403
-        if order.payment_status == "paid": return jsonify({"status": "already_paid"}), 200
-        if order.status == "cancelled": return jsonify({"status": "already_cancelled"}), 200
-        for item in order.items:
-            product = db.session.get(Product, item.product_id)
-            if product: product.stock += item.quantity
-        order.status = "cancelled"; order.payment_status = "failed"; db.session.commit()
-        return jsonify({"status": "cancelled"}), 200
-    except Exception as e:
-        db.session.rollback(); print(f"Payment Failed Handler Error: {e}"); return jsonify({"error": "Failed to process"}), 500
 
 @app.route("/payment-success/<int:order_id>")
 @login_required
@@ -922,12 +910,10 @@ def admin_panel():
         week_start = today_start - timedelta(days=7)
         month_start = today_start - timedelta(days=30)
         
-        # ✅ OPTIMIZATION: Alag-alag queries ki jagah ek hi baar mein data fetch karo
         total_orders = Order.query.count()
         total_users = User.query.count()
         total_products = Product.query.count()
         
-        # Revenue aur Pending orders (Ek hi query mein)
         stats = db.session.query(
             db.func.sum(Order.total_amount),
             db.func.count(Order.id)

@@ -95,25 +95,6 @@
 <script>
     const RAZORPAY_KEY_ID = "{{ razorpay_key_id }}";
 
-    // ==================================================
-    // PAYMENT FAILED HANDLER (Notify Backend)
-    // ==================================================
-    async function notifyPaymentFailed(orderId) {
-        try {
-            const res = await fetch("/payment/failed/" + orderId, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" }
-            });
-            const data = await res.json();
-            console.log("Payment failed handler:", data);
-            return data;
-        } catch (err) {
-            console.error("Failed to notify backend:", err);
-            return null;
-        }
-    }
-
-
     document.getElementById("pay-now-btn").addEventListener("click", async function() {
 
         const btn = this;
@@ -166,9 +147,12 @@
 
                     if (verifyData.status === "success") {
                         window.location.href = "/payment-success/" + orderId;
+                    } else if (verifyData.status === "refund_needed") {
+                        alert("Payment mil gaya, par ye order cancel ho chuka hai. Refund ke liye support se contact karein. Payment ID: " + verifyData.payment_id);
+                        window.location.href = "/orders";
                     } else {
-                        await notifyPaymentFailed(orderId);
-                        window.location.href = "/payment-failure/" + orderId;
+                        alert("Payment verify nahi ho paya. Dobara pay karne se pehle apna bank statement check karein.");
+                        window.location.href = "/orders";
                     }
                 },
 
@@ -181,26 +165,18 @@
                 theme: { color: "#c9a961" },
 
                 modal: {
-                    // Agar user popup band kare bina payment
-                    ondismiss: async function() {
-                        const result = await notifyPaymentFailed(orderId);
-                        if (result && result.status === "cancelled") {
-                            window.location.href = "/payment-failure/" + orderId;
-                        } else {
-                            btn.disabled = false;
-                            btn.innerHTML = '<i class="fa-solid fa-credit-card"></i> Pay Now ₹' + amount;
-                        }
+                    ondismiss: function() {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-credit-card"></i> Pay Now ₹' + amount;
                     }
                 }
             };
 
             const rzp = new Razorpay(options);
 
-            // Payment fail hua (card decline, timeout, etc.)
-            rzp.on("payment.failed", async function(response) {
+            // Payment fail hone par order cancel nahi hota, user retry kar sakta hai
+            rzp.on("payment.failed", function(response) {
                 console.error("Payment failed:", response.error);
-                await notifyPaymentFailed(orderId);
-                window.location.href = "/payment-failure/" + orderId;
             });
 
             rzp.open();
