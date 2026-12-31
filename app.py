@@ -313,6 +313,12 @@ def home():
         traceback.print_exc()
         return render_template("index.html", featured_products=[], best_sellers=[], shop_look_products=[])
 
+def has_tag(tag, plural=False):
+    """Product.subcategory mein poora tag match karta hai (comma ya space se alag)."""
+    tags = db.literal(",") + db.func.replace(db.func.lower(db.func.coalesce(Product.subcategory, "")), " ", ",") + ","
+    options = [tag, f"{tag}s", f"{tag}es"] if plural else [tag]
+    return db.or_(*[tags.contains(f",{t},", autoescape=True) for t in options])
+
 @app.route("/products")
 def products():
     category = sanitize_string(request.args.get("category", "").lower(), 50)
@@ -330,8 +336,11 @@ def products():
     selected_colors = [c.strip().lower() for c in colors_param.split(",") if c.strip()]
     
     query = Product.query.filter_by(is_active=True)
-    if category: query = query.filter(db.or_(Product.subcategory.ilike(f'%{category}%'), Product.name.ilike(f'%{category}%'), Product.description.ilike(f'%{category}%')))
-    if ptype: query = query.filter(db.or_(Product.subcategory.ilike(f'%{ptype}%'), Product.name.ilike(f'%{ptype}%'), Product.description.ilike(f'%{ptype}%')))
+    col = sanitize_string(request.args.get("col", "").lower(), 20)
+    if col not in ["street", "core"]: col = ""
+    if category: query = query.filter(has_tag(category))
+    if col: query = query.filter(has_tag(col))
+    if ptype: query = query.filter(has_tag(ptype, plural=True))
     if search_q: query = query.filter(db.or_(Product.name.ilike(f'%{search_q}%'), Product.description.ilike(f'%{search_q}%'), Product.subcategory.ilike(f'%{search_q}%'), Product.category.ilike(f'%{search_q}%')))
     if price_min > 0: query = query.filter(Product.price >= price_min)
     if price_max > 0: query = query.filter(Product.price <= price_max)
@@ -359,7 +368,9 @@ def products():
     
     if search_q: page_title = f'Search: "{search_q}"'
     elif filter_by in title_map: page_title = title_map[filter_by]
+    elif category and col: page_title = f"{category.title()}'s {col.title()}"
     elif category: page_title = f"{category.title()}'s Collection"
+    elif col: page_title = f"{col.title()} Collection"
     elif ptype: page_title = ptype.title()
     else: page_title = "All Products"
     
@@ -387,7 +398,7 @@ def products():
     if on_sale: active_filter_count += 1
     if search_q: active_filter_count += 1
     
-    return render_template("products.html", products=[p.to_dict() for p in all_products], page_title=page_title, category=category, ptype=ptype, filter_by=filter_by, search_q=search_q, available_sizes=available_sizes, available_colors=available_colors, price_range=price_range, filter_state=filter_state, active_filter_count=active_filter_count, result_count=len(all_products))
+    return render_template("products.html", products=[p.to_dict() for p in all_products], page_title=page_title, category=category, col=col, ptype=ptype, filter_by=filter_by, search_q=search_q, available_sizes=available_sizes, available_colors=available_colors, price_range=price_range, filter_state=filter_state, active_filter_count=active_filter_count, result_count=len(all_products))
 
 @app.route("/product/<int:product_id>")
 def product(product_id):

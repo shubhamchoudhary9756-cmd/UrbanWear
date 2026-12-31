@@ -16,6 +16,14 @@
 
     </div>
 
+    <style>
+        .drawer-group summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; font-size: 15px; font-weight: 500; letter-spacing: 0.5px; color: var(--text-primary); border-bottom: 1px solid var(--bg-secondary); cursor: pointer; list-style: none; }
+        .drawer-group summary > i { color: var(--text-light); font-size: 14px; }
+        .drawer-group summary::-webkit-details-marker { display: none; }
+        .drawer-group[open] summary .fa-chevron-down { transform: rotate(180deg); }
+        .drawer-group a { padding-left: 60px; }
+    </style>
+
     <!-- DRAWER NAV -->
     <nav class="drawer-nav" aria-label="Mobile navigation">
 
@@ -23,56 +31,52 @@
             <span><i class="fa-solid fa-house drawer-icon"></i> Home</span>
             <i class="fa-solid fa-chevron-right"></i>
         </a>
-
-        <a href="/#categories">
-            <span><i class="fa-solid fa-layer-group drawer-icon"></i> Categories</span>
+        <a href="/products?filter=new">
+            <span><i class="fa-solid fa-bolt drawer-icon"></i> New</span>
             <i class="fa-solid fa-chevron-right"></i>
         </a>
-
-        <a href="/#products">
-            <span><i class="fa-solid fa-bag-shopping drawer-icon"></i> Shop</span>
-            <i class="fa-solid fa-chevron-right"></i>
-        </a>
-
-        <a href="/#bestsellers">
-            <span><i class="fa-solid fa-star drawer-icon"></i> Best Sellers</span>
-            <i class="fa-solid fa-chevron-right"></i>
-        </a>
-
+        <details class="drawer-group">
+            <summary>
+                <span><i class="fa-solid fa-person drawer-icon"></i> Men</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <a href="/products?category=men&col=street"><span>Street</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="/products?category=men&col=core"><span>Core</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="/products?category=men"><span>All Men</span><i class="fa-solid fa-chevron-right"></i></a>
+        </details>
+        <details class="drawer-group">
+            <summary>
+                <span><i class="fa-solid fa-person-dress drawer-icon"></i> Women</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <a href="/products?category=women&col=street"><span>Street</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="/products?category=women&col=core"><span>Core</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="/products?category=women"><span>All Women</span><i class="fa-solid fa-chevron-right"></i></a>
+        </details>
         <a href="/wishlist">
             <span><i class="fa-regular fa-heart drawer-icon"></i> Wishlist</span>
             <i class="fa-solid fa-chevron-right"></i>
         </a>
-
         <a href="/cart">
             <span><i class="fa-solid fa-shopping-bag drawer-icon"></i> Cart</span>
             <i class="fa-solid fa-chevron-right"></i>
         </a>
 
         {% if current_user.is_authenticated %}
-
-            <a href="/profile">
-                <span><i class="fa-regular fa-user drawer-icon"></i> My Profile</span>
-                <i class="fa-solid fa-chevron-right"></i>
-            </a>
-
-            <a href="/orders">
-                <span><i class="fa-solid fa-box drawer-icon"></i> My Orders</span>
-                <i class="fa-solid fa-chevron-right"></i>
-            </a>
-
+        <a href="/profile">
+            <span><i class="fa-regular fa-user drawer-icon"></i> My Profile</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+        <a href="/orders">
+            <span><i class="fa-solid fa-box drawer-icon"></i> My Orders</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
             {% if current_user.is_admin %}
-                <a href="/admin">
-                    <span><i class="fa-solid fa-gauge-high drawer-icon"></i> Admin Panel</span>
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
+        <a href="/admin">
+            <span><i class="fa-solid fa-gauge-high drawer-icon"></i> Admin Panel</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
             {% endif %}
-
-            <a href="/logout">
-                <span><i class="fa-solid fa-right-from-bracket drawer-icon"></i> Logout</span>
-                <i class="fa-solid fa-chevron-right"></i>
-            </a>
-
         {% endif %}
 
     </nav>
