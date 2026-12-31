@@ -1,8 +1,14 @@
 /* =====================================================
-   Zenith — RESPONSIVE CSS v5.7 FINAL
+   Zenith — RESPONSIVE CSS v5.8 FINAL (FIXED)
    Complete • No Duplicates • Braces Balanced
-   Cart base CSS → pages.css
 ===================================================== */
+
+/* =====================================================
+   DESKTOP FIX: Hide Mobile Bottom Nav on Desktop
+===================================================== */
+.mobile-bottom-nav {
+    display: none !important;
+}
 
 
 /* =====================================================
@@ -20,7 +26,7 @@
 
     .mega-inner { grid-template-columns: 1fr 1fr; gap: 40px; padding: 30px 6%; }
     .mega-image { display: none; }
-    .mega-menu { top: 100px; } /* FIX: header 100px hai */
+    .mega-menu { top: 100px; }
 
     .offer-timer-inner { grid-template-columns: 1fr; gap: 30px; text-align: center; }
     .offer-timer-left { text-align: center; }
@@ -106,7 +112,6 @@
 
 /* =====================================================
    2. MOBILE — max-width: 768px (PART A)
-   Global + Header + Bottom Nav + Hero + Sections
 ===================================================== */
 
 @media (max-width: 768px) {
@@ -420,17 +425,15 @@
     .section-header-nb h2 { font-size: 28px !important; line-height: 1.15; word-wrap: break-word; overflow-wrap: break-word; }
     .section-header-nb p { font-size: 13px !important; padding: 0 5%; word-wrap: break-word; }
     .section-tag-nb { font-size: 10px !important; letter-spacing: 2px; }
-}/* =====================================================
+}
+
+/* =====================================================
    2. MOBILE — max-width: 768px (PART B1)
-   Product Grids → Quick Add → Categories → Product Page
 ===================================================== */
 
 @media (max-width: 768px) {
 
-    /* ============================================
-       PRODUCT GRIDS — HORIZONTAL CAROUSEL
-    ============================================ */
-
+    /* PRODUCT GRIDS */
     .product-grid-nb,
     .products-list-nb,
     .products-container-nb,
@@ -751,17 +754,15 @@
     .sticky-price-nb span { font-size: 18px; font-weight: 700; color: #1a1a1a; }
     .sticky-price-nb del { font-size: 12px; color: #999; }
     .sticky-cart-nb { flex: 1; padding: 14px 18px; font-size: 11px; letter-spacing: 1.5px; }
-}/* =====================================================
+}
+
+/* =====================================================
    2. MOBILE — max-width: 768px (PART B2)
-   Cart → Wishlist → Orders → Checkout → Auth → Profile
 ===================================================== */
 
 @media (max-width: 768px) {
 
-    /* ============================================
-       CART PAGE — HORIZONTAL COMPACT LAYOUT
-    ============================================ */
-
+    /* CART PAGE */
     .cart-nb { padding: 30px 5% 100px !important; overflow-x: hidden; }
     .cart-header-nb { flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 25px; }
     .cart-header-nb h1 { font-size: 26px; }
@@ -1322,9 +1323,3 @@
         filter: none;
     }
 }
-
-
-/* =====================================================
-   END — responsive.css v5.7 FINAL
-   Cart base CSS → pages.css
-===================================================== */

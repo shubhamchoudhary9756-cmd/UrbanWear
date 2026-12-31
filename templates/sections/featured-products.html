@@ -35,9 +35,14 @@
             </button>
 
             <a href="/product/{{ product.id }}" class="product-img-wrap-nb">
+                <!-- ✅ Optimized Image Loading -->
                 <img src="{{ product.image|product_image }}"
                      alt="{{ product.name }}"
-                     loading="lazy">
+                     loading="lazy"
+                     width="300"
+                     height="300"
+                     decoding="async"
+                     style="aspect-ratio: 1/1; object-fit: contain;">
                 <div class="product-quick-actions-nb">
                     <button type="button"
                             class="quick-add-cart-nb add-cart"

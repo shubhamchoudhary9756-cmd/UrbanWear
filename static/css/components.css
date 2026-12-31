@@ -1,9 +1,6 @@
 /* =====================================================
-   Zenith — COMPONENTS CSS v2.0 (CLEAN)
+   Zenith — COMPONENTS CSS v2.1 (OPTIMIZED)
    Buttons, Header, Mega Menu, Drawer, Search, Cards, Forms
-   NOTE: No cart-specific styles — those live in pages.css + responsive.css
-   NOTE: .bottom-nav-badge → responsive.css (mobile only)
-   NOTE: .auth-divider-nb → pages.css (auth-specific)
 ===================================================== */
 
 
@@ -59,7 +56,7 @@
 
 .main-header {
     width: 100%;
-    height: 100px;
+    height: 90px; /* Optimized from 100px to 90px */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -85,7 +82,9 @@
 .main-nav ul {
     display: flex;
     list-style: none;
-    gap: 35px;
+    gap: 30px; /* Thoda kam kiya taaki fit ho jaye */
+    margin: 0;
+    padding: 0;
 }
 
 .main-nav ul li a {
@@ -97,6 +96,7 @@
     transition: var(--transition);
     position: relative;
     padding-bottom: 5px;
+    text-decoration: none;
 }
 
 .main-nav ul li a::after {
@@ -126,7 +126,7 @@
 .header-icons {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 22px; /* Spaced out icons */
 }
 
 .icon-btn {
@@ -215,7 +215,7 @@
 
 .mega-menu {
     position: fixed;
-    top: 100px;
+    top: 90px; /* Adjusted with header height */
     left: 0;
     width: 100%;
     background: #ffffff;
@@ -267,6 +267,7 @@
     font-weight: 400;
     transition: all .25s ease;
     position: relative;
+    text-decoration: none;
 }
 
 .mega-col a:hover {
@@ -420,7 +421,10 @@
 
 .search-overlay .search-submit:hover {
     background: var(--accent-gold);
-}/* =====================================================
+}
+
+
+/* =====================================================
    8. MOBILE DRAWER
 ===================================================== */
 
@@ -480,6 +484,7 @@
     letter-spacing: 0.5px;
     transition: var(--transition);
     font-weight: 500;
+    text-decoration: none;
 }
 
 .drawer-nav a i {
@@ -558,15 +563,7 @@
 
 
 /* =====================================================
-   9. BOTTOM NAV BADGE
-   NOTE: Full styling in responsive.css (mobile only)
-===================================================== */
-
-/* .bottom-nav-badge — REMOVED (moved to responsive.css) */
-
-
-/* =====================================================
-   10. PRODUCT CARD
+   9. PRODUCT CARD
 ===================================================== */
 
 .card {
@@ -622,6 +619,7 @@
     transition: var(--transition);
     display: block;
     margin-bottom: 12px;
+    text-decoration: none;
 }
 
 .product-link:hover {
@@ -731,7 +729,7 @@
 
 
 /* =====================================================
-   11. FORM ELEMENTS
+   10. FORM ELEMENTS
 ===================================================== */
 
 .form-group {
@@ -803,18 +801,9 @@
 
 
 /* =====================================================
-   12. AUTH DIVIDER
-   NOTE: Full styling in pages.css (auth-specific)
+   11. MINI-CART DRAWER (Premium Layout)
 ===================================================== */
 
-/* .auth-divider-nb — REMOVED (moved to pages.css) */
-
-
-/* =====================================================
-   13. MINI-CART DRAWER (Fixed & Premium Layout)
-===================================================== */
-
-/* OVERLAY (Background dim) */
 .minicart-overlay {
     position: fixed;
     inset: 0;
@@ -832,7 +821,6 @@
     visibility: visible;
 }
 
-/* DRAWER PANEL */
 .minicart-drawer {
     position: fixed;
     top: 0;
@@ -853,7 +841,6 @@
     right: 0;
 }
 
-/* HEADER */
 .minicart-header {
     display: flex;
     justify-content: space-between;
@@ -909,7 +896,6 @@
     transform: rotate(90deg);
 }
 
-/* ITEMS LIST */
 .minicart-items {
     flex: 1;
     overflow-y: auto;
@@ -929,7 +915,6 @@
     border-radius: 3px;
 }
 
-/* EMPTY STATE */
 .minicart-empty {
     padding: 60px 30px;
     text-align: center;
@@ -993,7 +978,6 @@
     color: #1a1a1a;
 }
 
-/* ITEM ROW */
 .minicart-item {
     display: flex;
     gap: 16px;
@@ -1148,7 +1132,6 @@
     white-space: nowrap;
 }
 
-/* FOOTER */
 .minicart-footer {
     padding: 24px 28px;
     border-top: 1px solid #e8e2d9;
@@ -1236,7 +1219,6 @@
     box-shadow: 0 10px 25px rgba(201, 169, 97, 0.3);
 }
 
-/* MOBILE RESPONSIVE */
 @media (max-width: 480px) {
     .minicart-drawer {
         max-width: 100%;
@@ -1255,7 +1237,7 @@
 
 
 /* =====================================================
-   14. RECENTLY VIEWED PRODUCTS
+   12. RECENTLY VIEWED PRODUCTS
 ===================================================== */
 
 .recent-viewed-grid-nb {
@@ -1336,5 +1318,5 @@
 }
 
 /* =====================================================
-   END — components.css v2.0 (CLEAN)
+   END — components.css v2.1
 ===================================================== */

@@ -5,28 +5,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- ✅ SEO Meta Description -->
+    <meta name="description" content="Zenith - Premium fashion brand delivering quality clothing, footwear and accessories across India. Wear your higher self.">
+
     <title>{% block title %}Zenith | Premium Fashion Store{% endblock %}</title>
 
-    <!-- ================= CSS ================= -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/filters.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/customize.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
-
-    <!-- ================= GOOGLE FONTS ================= -->
+    <!-- ================= PRELOAD CRITICAL ASSETS ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- ================= GOOGLE FONTS (Async Load) ================= -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;500;600;700;800;900&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+          rel="stylesheet"
+          media="print"
+          onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;500;600;700;800;900&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+              rel="stylesheet">
+    </noscript>
+    <!-- ================= CSS (Minified - Normal Load) ================= -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/filters.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customize.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.min.css') }}">
+   
+    <!-- Fallback for noscript -->
+    <noscript>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/components.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/filters.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/customize.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.min.css') }}">
+    </noscript>
 
-    <!-- ================= FONT AWESOME ================= -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- ================= FONT AWESOME (Optimized Load) ================= -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
 
-    <!-- ================= HTML2CANVAS ================= -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- ================= HTML2CANVAS (Deferred) ================= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 
     {% block extra_head %}{% endblock %}
 </head>
@@ -119,8 +139,8 @@
 {% include 'sections/mobile-bottom-nav.html' %}
 
 
-<!-- ==================== JAVASCRIPT ==================== -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<!-- ==================== JAVASCRIPT (Minified) ==================== -->
+<script src="{{ url_for('static', filename='js/script.min.js') }}" defer></script>
 
 {% block extra_scripts %}{% endblock %}
 
