@@ -1,5 +1,5 @@
 // ==================================================
-// Zenith JavaScript v16.4 (OPTIMIZED)
+// Zenith JavaScript v16.5 (OPTIMIZED + BRAND THEME)
 // ==================================================
 
 "use strict";
@@ -94,9 +94,7 @@ function normalizeCart() {
 }
 
 function saveCart() {
-    try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    } catch (error) {}
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (error) {}
 }
 
 function findProduct(id, size = null, color = null, isCustomized = false) {
@@ -124,15 +122,15 @@ function updateCartCount() {
 
 function getSelectedSize() {
     const activeSize = document.querySelector(
-        ".size-options button.active, .size-btn-nb.active, .size-btn-custom-nb.active"
+        ".size-options button.active, .size-btn-nb.active, .size-btn-custom-nb.active, .zn-size-btn.active"
     );
     if (!activeSize) return null;
-    return activeSize.textContent.trim() || activeSize.dataset.size || null;
+    return activeSize.dataset.size || activeSize.textContent.trim() || null;
 }
 
 function getSelectedColor() {
     const activeColor = document.querySelector(
-        ".color-options .color.active, .color-options-nb .color-nb.active"
+        ".color-options .color.active, .color-options-nb .color-nb.active, .zn-color-option.active"
     );
     if (!activeColor) return null;
     if (activeColor.dataset.color) return activeColor.dataset.color;
@@ -254,7 +252,6 @@ function displayCart() {
             const cust = item.customization;
             const front = cust.front || {};
             const back = cust.back || {};
-
             const fontSummary = (side) => {
                 if (!side.text) return "";
                 const parts = [];
@@ -270,7 +267,6 @@ function displayCart() {
                 }
                 return parts.length ? `<span class="cart-custom-font-nb"><i class="fa-solid fa-font"></i> ${escapeHTML(parts.join(" · "))}</span>` : "";
             };
-
             customizationHTML = `
                 <div class="cart-customization-nb">
                     <div class="cart-custom-badge-nb"><i class="fa-solid fa-palette"></i> Customized</div>
@@ -329,24 +325,14 @@ function updateCartSummaryNB(subtotal, qty) {
 function registerCartActions() {
     const cartContainer = document.getElementById("cart-items");
     if (!cartContainer) return;
-
     cartContainer.querySelectorAll(".remove-btn").forEach(button => {
-        button.addEventListener("click", function(event) {
-            event.preventDefault();
-            removeItemByIndex(Number(this.dataset.index));
-        });
+        button.addEventListener("click", function(event) { event.preventDefault(); removeItemByIndex(Number(this.dataset.index)); });
     });
     cartContainer.querySelectorAll(".quantity-decrease").forEach(button => {
-        button.addEventListener("click", function(event) {
-            event.preventDefault();
-            changeQuantityByIndex(Number(this.dataset.index), -1);
-        });
+        button.addEventListener("click", function(event) { event.preventDefault(); changeQuantityByIndex(Number(this.dataset.index), -1); });
     });
     cartContainer.querySelectorAll(".quantity-increase").forEach(button => {
-        button.addEventListener("click", function(event) {
-            event.preventDefault();
-            changeQuantityByIndex(Number(this.dataset.index), 1);
-        });
+        button.addEventListener("click", function(event) { event.preventDefault(); changeQuantityByIndex(Number(this.dataset.index), 1); });
     });
 }
 
@@ -356,19 +342,13 @@ function changeQuantityByIndex(index, change) {
     if (newQuantity <= 0) { removeItemByIndex(index); return; }
     if (newQuantity > 10) newQuantity = 10;
     cart[index].quantity = newQuantity;
-    saveCart();
-    updateCartCount();
-    displayCart();
-    renderMiniCart();
+    saveCart(); updateCartCount(); displayCart(); renderMiniCart();
 }
 
 function removeItemByIndex(index) {
     if (index < 0 || index >= cart.length) return;
     cart.splice(index, 1);
-    saveCart();
-    updateCartCount();
-    displayCart();
-    renderMiniCart();
+    saveCart(); updateCartCount(); displayCart(); renderMiniCart();
 }
 
 // ==================================================
@@ -517,10 +497,7 @@ function registerMiniCart() {
 // ==================================================
 function clearCouponIfCartEmpty() {
     if (cart.length === 0) {
-        try {
-            localStorage.removeItem("zenith_coupon_code");
-            localStorage.removeItem("zenith_coupon_discount");
-        } catch (e) {}
+        try { localStorage.removeItem("zenith_coupon_code"); localStorage.removeItem("zenith_coupon_discount"); } catch (e) {}
     }
 }
 
@@ -621,21 +598,15 @@ function addCustomizedToCart() {
         showToast("Customized item quantity updated!");
     } else {
         cart.push({
-            id: productId,
-            name: productData.name + " (Custom)",
-            price: totalPrice,
+            id: productId, name: productData.name + " (Custom)", price: totalPrice,
             image: "images/tshirts/" + selectedColorImageFront,
-            quantity: 1,
-            size: selectedSize,
-            color: selectedColor,
-            customization: customization,
-            is_customized: true
+            quantity: 1, size: selectedSize, color: selectedColor,
+            customization: customization, is_customized: true
         });
         showToast("Customized product added to cart! 🎨");
     }
 
-    saveCart();
-    updateCartCount();
+    saveCart(); updateCartCount();
     setTimeout(() => { openMiniCart(); }, 300);
 }
 
@@ -647,12 +618,12 @@ function changeImage(element) {
     if (!mainImage || !element) return;
     const newSrc = element.dataset && element.dataset.img ? element.dataset.img : (element.querySelector && element.querySelector("img") ? element.querySelector("img").src : element.src);
     if (newSrc) mainImage.src = newSrc;
-    document.querySelectorAll(".thumbnail, .thumb-nb").forEach(img => { img.classList.remove("active"); });
+    document.querySelectorAll(".thumbnail, .thumb-nb, .zn-thumb").forEach(img => { img.classList.remove("active"); });
     element.classList.add("active");
 }
 
 function registerSizeButtons() {
-    const buttons = document.querySelectorAll(".size-options button, .size-btn-nb");
+    const buttons = document.querySelectorAll(".size-options button, .size-btn-nb, .zn-size-btn");
     if (buttons.length === 0) return;
     buttons.forEach(button => {
         button.addEventListener("click", function(event) {
@@ -711,10 +682,7 @@ function normalizeWishlist() {
     wishlist = Array.from(uniqueProducts.values());
 }
 
-function saveWishlist() {
-    try { localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist)); } catch (error) {}
-}
-
+function saveWishlist() { try { localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist)); } catch (error) {} }
 function isInWishlist(id) { return wishlist.some(item => Number(item.id) === Number(id)); }
 
 function updateWishlistCount() {
@@ -733,7 +701,7 @@ function getWishlistProductData(button) {
     let rating = button.dataset.rating || "";
     let description = button.dataset.description || "";
 
-    const card = button.closest(".card, .product-card-nb, .related-card-nb");
+    const card = button.closest(".card, .product-card-nb, .related-card-nb, .zn-product-card, .zn-related-card");
     if (card) {
         const cartButton = card.querySelector(".add-cart");
         if (cartButton) {
@@ -743,7 +711,7 @@ function getWishlistProductData(button) {
             if (!image) image = cartButton.dataset.image || "";
         }
         if (!oldPrice) {
-            const oldPriceElement = card.querySelector(".price span, .product-price-nb span");
+            const oldPriceElement = card.querySelector(".price span, .product-price-nb span, .zn-price-old");
             if (oldPriceElement) oldPrice = Number(oldPriceElement.textContent.replace(/[^\d]/g, "")) || 0;
         }
         if (!rating) {
@@ -772,7 +740,7 @@ function toggleWishlist(button) {
 }
 
 function updateWishlistButtons() {
-    const buttons = document.querySelectorAll(".wishlist-btn, .wishlist-btn-nb, .wishlist-btn-icon");
+    const buttons = document.querySelectorAll(".wishlist-btn, .wishlist-btn-nb, .wishlist-btn-icon, .zn-wishlist-btn, .zn-wishlist");
     if (buttons.length === 0) return;
     buttons.forEach(button => {
         const product = getWishlistProductData(button);
@@ -795,7 +763,7 @@ function updateWishlistButtons() {
 
 function registerWishlistButtons() {
     document.addEventListener("click", function(event) {
-        const button = event.target.closest(".wishlist-btn, .wishlist-btn-nb, .wishlist-btn-icon");
+        const button = event.target.closest(".wishlist-btn, .wishlist-btn-nb, .wishlist-btn-icon, .zn-wishlist-btn, .zn-wishlist");
         if (!button) return;
         event.preventDefault(); event.stopPropagation();
         toggleWishlist(button);
@@ -1097,7 +1065,7 @@ function addAllLookItems() {
 }
 
 // ==================================================
-// RECENTLY VIEWED
+// RECENTLY VIEWED (UPDATED FOR ZN THEME)
 // ==================================================
 function trackRecentlyViewed() {
     const scriptTag = document.getElementById('product-data-script');
@@ -1122,20 +1090,23 @@ function displayRecentlyViewed() {
         try { const currentProduct = JSON.parse(scriptTag.textContent); recentlyViewed = recentlyViewed.filter(item => Number(item.id) !== Number(currentProduct.id)); } catch (e) {}
     }
     if (recentlyViewed.length === 0) {
-        const section = container.closest('.recently-viewed-section');
+        const section = container.closest('.zn-recently-viewed, .recently-viewed-section');
         if (section) section.style.display = 'none';
         return;
     }
     container.innerHTML = "";
+    container.className = "zn-recent-grid";
     recentlyViewed.forEach(product => {
         const imageUrl = getImageUrl(product.image);
         const card = document.createElement("div");
-        card.className = "recent-card-nb";
+        card.className = "zn-recent-card";
         card.innerHTML = `
-            <a href="/product/${product.id}" class="recent-img-wrap"><img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(product.name)}" loading="lazy"></a>
-            <div class="recent-info">
+            <a href="/product/${product.id}" class="zn-recent-img-wrap">
+                <img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(product.name)}" loading="lazy">
+            </a>
+            <div class="zn-recent-info">
                 <h4><a href="/product/${product.id}">${escapeHTML(product.name)}</a></h4>
-                <div class="recent-price">₹${Number(product.price).toLocaleString("en-IN")}</div>
+                <div class="zn-recent-price">₹${Number(product.price).toLocaleString("en-IN")}</div>
             </div>
         `;
         container.appendChild(card);
@@ -1178,35 +1149,11 @@ document.addEventListener("DOMContentLoaded", function() {
         displayRecentlyViewed();
     }
 
-    // Bar Widths
+    // Bar Widths (both old and new)
     setTimeout(function() {
-        document.querySelectorAll('.bar-fill-nb[data-width]').forEach(function(el) {
+        document.querySelectorAll('.bar-fill-nb[data-width], .zn-bar-fill[data-width]').forEach(function(el) {
             var w = parseFloat(el.getAttribute('data-width')) || 0;
             el.style.width = w + '%';
         });
     }, 100);
 });
-
-// ==================================================
-// INJECTED CSS (Only when needed)
-// ==================================================
-(function() {
-    // Coupon CSS (only on cart/checkout pages)
-    if (document.getElementById("cart-items") || document.querySelector(".coupon-input-wrap-nb")) {
-        if (!document.getElementById("coupon-injected-styles")) {
-            const style = document.createElement("style");
-            style.id = "coupon-injected-styles";
-            style.textContent = `/* ... coupon CSS ... */`; // Placeholder
-            document.head.appendChild(style);
-        }
-    }
-    // Reviews CSS (only on product pages)
-    if (document.querySelector(".reviews-section-nb")) {
-        if (!document.getElementById("reviews-injected-styles")) {
-            const style = document.createElement("style");
-            style.id = "reviews-injected-styles";
-            style.textContent = `/* ... reviews CSS ... */`; // Placeholder
-            document.head.appendChild(style);
-        }
-    }
-})();
