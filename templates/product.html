@@ -14,182 +14,143 @@
     }
 </script>
 
-<!-- ==================================================
-                    BREADCRUMB
-================================================== -->
-
-<div class="breadcrumb-nb">
-    <div class="breadcrumb-inner-nb">
+<!-- BREADCRUMB -->
+<div class="zn-breadcrumb">
+    <div class="zn-breadcrumb-inner">
         <a href="/">Home</a>
         <i class="fa-solid fa-chevron-right"></i>
-        <a href="/#categories">{{ product.category }}</a>
+        <a href="/products">{{ product.category }}</a>
         <i class="fa-solid fa-chevron-right"></i>
         <span>{{ product.name }}</span>
     </div>
 </div>
 
-
-<!-- ==================================================
-                    PRODUCT DETAILS
-================================================== -->
-
-<section class="product-nb">
-
-    <div class="product-nb-grid">
+<!-- PRODUCT DETAILS -->
+<section class="zn-product-detail">
+    <div class="zn-pd-grid">
 
         <!-- LEFT: GALLERY -->
-        <div class="gallery-nb">
-
-            <div class="thumbnails-nb">
+        <div class="zn-gallery">
+            <div class="zn-thumbnails">
                 {% if product.images %}
                     {% for img in product.images %}
-                    <div class="thumb-nb {% if loop.first %}active{% endif %}"
-                         data-img="{{ img|product_image }}"
-                         onclick="changeImage(this)">
+                    <div class="zn-thumb {% if loop.first %}active{% endif %}"
+                         data-img="{{ img|product_image }}">
                         <img src="{{ img|product_image }}"
                              alt="{{ product.name }} thumbnail"
                              loading="lazy"
-                             style="width: 100%; height: 100%; object-fit: contain;">
+                             width="80" height="80">
                     </div>
                     {% endfor %}
                 {% else %}
-                    <div class="thumb-nb active"
-                         data-img="{{ product.image|product_image }}"
-                         onclick="changeImage(this)">
+                    <div class="zn-thumb active" data-img="{{ product.image|product_image }}">
                         <img src="{{ product.image|product_image }}"
                              alt="{{ product.name }}"
                              loading="lazy"
-                             style="width: 100%; height: 100%; object-fit: contain;">
+                             width="80" height="80">
                     </div>
                 {% endif %}
             </div>
 
-            <div class="main-image-nb">
+            <div class="zn-main-image">
                 <img id="main-image"
                      src="{{ product.image|product_image }}"
                      alt="{{ product.name }}"
                      loading="eager"
-                     fetchpriority="high">
+                     fetchpriority="high"
+                     width="600" height="750">
 
                 {% if product.old_price and product.old_price > product.price %}
-                <span class="discount-badge-nb">
+                <span class="zn-discount-badge">
                     -{{ ((product.old_price - product.price) / product.old_price * 100)|round|int }}%
                 </span>
                 {% endif %}
-
-                <!-- Agar zoom feature abhi nahi hai, to isko hide kar diya hai -->
-                <button type="button" class="zoom-hint-nb" aria-label="Hover to zoom" style="display: none;">
-                    <i class="fa-solid fa-magnifying-glass-plus"></i>
-                </button>
             </div>
-
         </div>
 
-
         <!-- RIGHT: INFO -->
-        <div class="info-nb">
+        <div class="zn-info">
+            <span class="zn-cat-tag">{{ product.category }}</span>
+            <h1 class="zn-title">{{ product.name }}</h1>
 
-            <span class="cat-tag-nb">{{ product.category }}</span>
-
-            <h1 class="title-nb">{{ product.name }}</h1>
-
-            <div class="rating-row-nb">
-                <span class="stars-nb">
+            <div class="zn-rating-row">
+                <span class="zn-stars">
                     {% set r = avg_rating|round|int %}
                     {% for i in range(5) %}
-                        {% if i < r %}⭐{% else %}<span class="star-dim">⭐</span>{% endif %}
+                        {% if i < r %}<i class="fa-solid fa-star"></i>{% else %}<i class="fa-regular fa-star zn-star-dim"></i>{% endif %}
                     {% endfor %}
                 </span>
-                <span class="rating-value-nb">{{ avg_rating }}</span>
-                <a href="#reviews" class="rating-count-nb">
+                <span class="zn-rating-value">{{ avg_rating }}</span>
+                <a href="#reviews" class="zn-rating-count">
                     ({{ review_count }} Review{{ 's' if review_count != 1 else '' }})
                 </a>
             </div>
 
-            <div class="price-nb">
-                <span class="current-price-nb">₹{{ product.price|inr }}</span>
+            <div class="zn-price-row">
+                <span class="zn-price-current">₹{{ product.price|inr }}</span>
                 {% if product.old_price and product.old_price > product.price %}
-                    <span class="old-price-nb">₹{{ product.old_price|inr }}</span>
-                    <span class="save-badge-nb">
-                        Save ₹{{ (product.old_price - product.price)|inr }}
-                    </span>
+                    <span class="zn-price-old">₹{{ product.old_price|inr }}</span>
+                    <span class="zn-save-badge">Save ₹{{ (product.old_price - product.price)|inr }}</span>
                 {% endif %}
             </div>
+            <p class="zn-tax-note">Inclusive of all taxes</p>
+            <p class="zn-desc">{{ product.description }}</p>
 
-            <p class="tax-note-nb">Inclusive of all taxes</p>
-
-            <p class="desc-nb">{{ product.description }}</p>
-
-
-            <!-- COLOR SELECTOR -->
-            <div class="option-block-nb">
-                <h3 class="option-title-nb">
+            <!-- COLOR -->
+            <div class="zn-option-block">
+                <h3 class="zn-option-title">
                     Color: <span id="selected-color-nb">{{ product.color_list[0]|capitalize if product.color_list else 'Black' }}</span>
                 </h3>
-
-                <div class="color-options-nb" id="color-options-container">
-                    <!-- JS will populate these -->
-                </div>
-                
-                <!-- Yahan JSON data store kar rahe hain color images ke liye (Safe parsing) -->
+                <div class="zn-color-options" id="color-options-container"></div>
                 <script id="color-images-data" type="application/json">
                     {{ product.color_images if product.color_images else '{}' | safe }}
                 </script>
             </div>
 
-
-            <!-- SIZE SELECTOR -->
-            <div class="option-block-nb">
-                <div class="size-header-nb">
-                    <h3 class="option-title-nb">
+            <!-- SIZE -->
+            <div class="zn-option-block">
+                <div class="zn-size-header">
+                    <h3 class="zn-option-title">
                         Select Size: <span id="selected-size-nb">{{ product.size_list[0]|upper if product.size_list else 'M' }}</span>
                     </h3>
-                    <button type="button" class="size-guide-nb">
+                    <button type="button" class="zn-size-guide">
                         <i class="fa-solid fa-ruler"></i> Size Guide
                     </button>
                 </div>
-
-                <div class="size-options-nb">
+                <div class="zn-size-options">
                     {% for size in product.size_list %}
-                        <button type="button" class="size-btn-nb {% if loop.first %}active{% endif %}" data-size="{{ size }}" onclick="selectSize(this)">{{ size }}</button>
+                        <button type="button" class="zn-size-btn {% if loop.first %}active{% endif %}" data-size="{{ size }}">{{ size }}</button>
                     {% endfor %}
                 </div>
             </div>
 
-
             <!-- QUANTITY -->
-            <div class="option-block-nb">
-                <h3 class="option-title-nb">Quantity</h3>
-                <div class="qty-nb">
-                    <button type="button" onclick="changeQty(-1)"><i class="fa-solid fa-minus"></i></button>
-                    <input id="quantity" type="number" min="1" max="10" value="1" readonly>
-                    <button type="button" onclick="changeQty(1)"><i class="fa-solid fa-plus"></i></button>
+            <div class="zn-option-block">
+                <h3 class="zn-option-title">Quantity</h3>
+                <div class="zn-qty">
+                    <button type="button" class="zn-qty-btn" data-qty="-1"><i class="fa-solid fa-minus"></i></button>
+                    <input id="quantity" type="number" min="1" max="10" value="1" readonly aria-label="Quantity">
+                    <button type="button" class="zn-qty-btn" data-qty="1"><i class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
 
-
             <!-- ACTIONS -->
-            <div class="actions-nb">
-
+            <div class="zn-actions">
                 <button type="button"
-                        class="add-cart-btn-nb add-cart"
+                        class="zn-add-cart add-cart"
                         data-id="{{ product.id }}"
                         data-name="{{ product.name }}"
                         data-price="{{ product.price }}"
                         data-image="{{ product.image }}">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    Add to Cart
+                    <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                </button>
+
+                <button type="button" class="zn-buy-now" id="zn-buy-now">
+                    <i class="fa-solid fa-bolt"></i> Buy Now
                 </button>
 
                 <button type="button"
-                        class="buy-now-btn-nb"
-                        onclick="buyNow()">
-                    <i class="fa-solid fa-bolt"></i>
-                    Buy Now
-                </button>
-
-                <button type="button"
-                        class="wishlist-btn-nb wishlist-btn-icon"
+                        class="zn-wishlist wishlist-btn-icon"
                         data-id="{{ product.id }}"
                         data-name="{{ product.name }}"
                         data-price="{{ product.price }}"
@@ -197,52 +158,36 @@
                         data-image="{{ product.image }}"
                         data-rating="{{ product.rating }}"
                         data-description="{{ product.description|e }}"
-                        aria-label="Add to Wishlist">
+                        aria-label="Add {{ product.name }} to wishlist">
                     <i class="fa-regular fa-heart"></i>
                 </button>
-
             </div>
 
-
-            <!-- CUSTOMIZE LINK -->
-            <a href="{{ url_for('customize', product_id=product.id) }}"
-               class="customize-btn-nb">
-                <i class="fa-solid fa-palette"></i>
-                Customize This Product
+            <a href="{{ url_for('customize', product_id=product.id) }}" class="zn-customize-btn">
+                <i class="fa-solid fa-palette"></i> Customize This Product
             </a>
 
-
             <!-- TRUST BADGES -->
-            <div class="trust-badges-nb">
-                <div class="trust-item-nb">
+            <div class="zn-trust-badges">
+                <div class="zn-trust-item">
                     <i class="fa-solid fa-truck-fast"></i>
-                    <div>
-                        <strong>Free Shipping</strong>
-                        <span>On orders above ₹999</span>
-                    </div>
+                    <div><strong>Free Shipping</strong><span>On orders above ₹999</span></div>
                 </div>
-                <div class="trust-item-nb">
+                <div class="zn-trust-item">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <div>
-                        <strong>Easy Returns</strong>
-                        <span>7-day return policy</span>
-                    </div>
+                    <div><strong>Easy Returns</strong><span>7-day return policy</span></div>
                 </div>
-                <div class="trust-item-nb">
+                <div class="zn-trust-item">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <div>
-                        <strong>Secure Payment</strong>
-                        <span>100% safe & encrypted</span>
-                    </div>
+                    <div><strong>Secure Payment</strong><span>100% safe & encrypted</span></div>
                 </div>
             </div>
 
-
             <!-- ACCORDION -->
-            <div class="accordion-nb">
-                <details class="acc-item-nb" open>
+            <div class="zn-accordion">
+                <details class="zn-acc-item" open>
                     <summary><span>Product Details</span><i class="fa-solid fa-chevron-down"></i></summary>
-                    <div class="acc-content-nb">
+                    <div class="zn-acc-content">
                         <ul>
                             <li>Premium quality fabric</li>
                             <li>Comfortable fit for all-day wear</li>
@@ -252,236 +197,168 @@
                         </ul>
                     </div>
                 </details>
-                <details class="acc-item-nb">
+                <details class="zn-acc-item">
                     <summary><span>Shipping &amp; Delivery</span><i class="fa-solid fa-chevron-down"></i></summary>
-                    <div class="acc-content-nb">
+                    <div class="zn-acc-content">
                         <p>Free shipping on orders above ₹999. Standard delivery takes 3-5 business days across India.</p>
                     </div>
                 </details>
-                <details class="acc-item-nb">
+                <details class="zn-acc-item">
                     <summary><span>Returns &amp; Exchange</span><i class="fa-solid fa-chevron-down"></i></summary>
-                    <div class="acc-content-nb">
+                    <div class="zn-acc-content">
                         <p>7-day easy return and exchange. Products must be unused with original tags.</p>
                     </div>
                 </details>
             </div>
-
         </div>
     </div>
 </section>
 
-
-<!-- ==================================================
-                    REVIEWS SECTION
-================================================== -->
-
-<section class="reviews-section-nb" id="reviews">
-
-    <div class="reviews-header-nb">
-        <span class="section-tag-nb">Customer Feedback</span>
-        <h2>Reviews &amp; Ratings</h2>
-        <p>Real experiences from verified buyers</p>
+<!-- REVIEWS SECTION -->
+<section class="zn-reviews" id="reviews">
+    <div class="zn-reviews-header">
+        <span class="zn-section-tag">CUSTOMER FEEDBACK</span>
+        <h2 class="zn-section-title">Reviews &amp; Ratings</h2>
+        <p class="zn-reviews-sub">Real experiences from verified buyers</p>
     </div>
 
-    <div class="reviews-container-nb">
-
-        <div class="reviews-left-nb">
-
-            <div class="rating-summary-nb">
-                <div class="summary-score-nb">
-                    <div class="summary-number-nb">{{ avg_rating }}</div>
-                    <div class="summary-stars-nb">
+    <div class="zn-reviews-container">
+        <!-- LEFT -->
+        <div class="zn-reviews-left">
+            <div class="zn-rating-summary">
+                <div class="zn-summary-score">
+                    <div class="zn-summary-number">{{ avg_rating }}</div>
+                    <div class="zn-summary-stars">
                         {% set r = avg_rating|round|int %}
                         {% for i in range(5) %}
-                            {% if i < r %}⭐{% else %}<span class="star-dim">⭐</span>{% endif %}
+                            {% if i < r %}<i class="fa-solid fa-star"></i>{% else %}<i class="fa-regular fa-star zn-star-dim"></i>{% endif %}
                         {% endfor %}
                     </div>
-                    <div class="summary-count-nb">
-                        Based on {{ review_count }} review{{ 's' if review_count != 1 else '' }}
-                    </div>
+                    <div class="zn-summary-count">Based on {{ review_count }} review{{ 's' if review_count != 1 else '' }}</div>
                 </div>
 
-                <div class="summary-bars-nb">
+                <div class="zn-summary-bars">
                     {% for stars in [5, 4, 3, 2, 1] %}
                         {% set count = rating_distribution[stars] %}
                         {% set pct = (count / review_count * 100) if review_count > 0 else 0 %}
-                        <div class="bar-row-nb">
-                            <span class="bar-label-nb">{{ stars }} <i class="fa-solid fa-star"></i></span>
-                            <div class="bar-track-nb">
-                                <div class="bar-fill-nb" data-width="{{ pct }}"></div>
+                        <div class="zn-bar-row">
+                            <span class="zn-bar-label">{{ stars }} <i class="fa-solid fa-star"></i></span>
+                            <div class="zn-bar-track">
+                                <div class="zn-bar-fill" data-width="{{ pct }}"></div>
                             </div>
-                            <span class="bar-count-nb">{{ count }}</span>
+                            <span class="zn-bar-count">{{ count }}</span>
                         </div>
                     {% endfor %}
                 </div>
             </div>
 
             {% if current_user.is_authenticated %}
-
                 {% if user_review %}
-                    <div class="user-review-box-nb">
-                        <div class="user-review-header-nb">
+                    <div class="zn-user-review-box">
+                        <div class="zn-user-review-header">
                             <h3>Your Review</h3>
                             {% if user_review.is_approved %}
-                                <span class="review-status-badge approved">
-                                    <i class="fa-solid fa-circle-check"></i> Published
-                                </span>
+                                <span class="zn-review-status approved"><i class="fa-solid fa-circle-check"></i> Published</span>
                             {% else %}
-                                <span class="review-status-badge pending">
-                                    <i class="fa-solid fa-clock"></i> Pending Approval
-                                </span>
+                                <span class="zn-review-status pending"><i class="fa-solid fa-clock"></i> Pending Approval</span>
                             {% endif %}
                         </div>
-                        <div class="user-review-stars-nb">
+                        <div class="zn-user-review-stars">
                             {% for i in range(5) %}
-                                {% if i < user_review.rating %}⭐{% else %}<span class="star-dim">⭐</span>{% endif %}
+                                {% if i < user_review.rating %}<i class="fa-solid fa-star"></i>{% else %}<i class="fa-regular fa-star zn-star-dim"></i>{% endif %}
                             {% endfor %}
                         </div>
-                        {% if user_review.title %}
-                            <h4 class="user-review-title-nb">{{ user_review.title }}</h4>
-                        {% endif %}
-                        <p class="user-review-comment-nb">{{ user_review.comment }}</p>
-
-                        <div class="user-review-actions-nb">
-                            <form method="POST"
-                                  action="{{ url_for('delete_review', review_id=user_review.id) }}"
-                                  onsubmit="return confirm('Delete your review?')"
-                                  class="inline-form-nb">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="review-btn-nb danger-nb">
-                                    <i class="fa-solid fa-trash"></i> Delete
-                                </button>
-                            </form>
-                        </div>
+                        {% if user_review.title %}<h4 class="zn-user-review-title">{{ user_review.title }}</h4>{% endif %}
+                        <p class="zn-user-review-comment">{{ user_review.comment }}</p>
+                        <form method="POST" action="{{ url_for('delete_review', review_id=user_review.id) }}" class="zn-inline-form" data-confirm="Delete your review?">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="zn-review-btn danger"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </form>
                     </div>
 
                 {% elif can_review %}
-                    <div class="write-review-box-nb">
+                    <div class="zn-write-review-box">
                         <h3><i class="fa-solid fa-pen"></i> Write Your Review</h3>
-                        <p class="write-review-sub-nb">
-                            <i class="fa-solid fa-circle-check icon-verified"></i>
-                            Verified purchase — your review helps other customers
-                        </p>
+                        <p class="zn-write-review-sub"><i class="fa-solid fa-circle-check"></i> Verified purchase — your review helps other customers</p>
 
-                        <form method="POST"
-                              action="{{ url_for('submit_review', product_id=product.id) }}"
-                              enctype="multipart/form-data"
-                              class="review-form-nb">
-
+                        <form method="POST" action="{{ url_for('submit_review', product_id=product.id) }}" enctype="multipart/form-data" class="zn-review-form">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <input type="hidden" name="order_id" value="{{ purchase_order_id or '' }}">
 
-                            <div class="form-group-review-nb">
-                                <label>Your Rating <span class="required">*</span></label>
-                                <div class="star-rating-input-nb">
-                                    <button type="button" class="star-btn-nb" data-value="1" onclick="setRating(1)"><i class="fa-regular fa-star"></i></button>
-                                    <button type="button" class="star-btn-nb" data-value="2" onclick="setRating(2)"><i class="fa-regular fa-star"></i></button>
-                                    <button type="button" class="star-btn-nb" data-value="3" onclick="setRating(3)"><i class="fa-regular fa-star"></i></button>
-                                    <button type="button" class="star-btn-nb" data-value="4" onclick="setRating(4)"><i class="fa-regular fa-star"></i></button>
-                                    <button type="button" class="star-btn-nb" data-value="5" onclick="setRating(5)"><i class="fa-regular fa-star"></i></button>
+                            <div class="zn-form-group">
+                                <label>Your Rating <span class="zn-required">*</span></label>
+                                <div class="zn-star-rating-input">
+                                    <button type="button" class="zn-star-btn" data-value="1"><i class="fa-regular fa-star"></i></button>
+                                    <button type="button" class="zn-star-btn" data-value="2"><i class="fa-regular fa-star"></i></button>
+                                    <button type="button" class="zn-star-btn" data-value="3"><i class="fa-regular fa-star"></i></button>
+                                    <button type="button" class="zn-star-btn" data-value="4"><i class="fa-regular fa-star"></i></button>
+                                    <button type="button" class="zn-star-btn" data-value="5"><i class="fa-regular fa-star"></i></button>
                                     <input type="hidden" name="rating" id="ratingInput" value="5" required>
                                 </div>
                             </div>
 
-                            <div class="form-group-review-nb">
-                                <label>Title <span class="optional">(optional)</span></label>
-                                <input type="text"
-                                       name="title"
-                                       placeholder="e.g. Excellent quality!"
-                                       maxlength="150">
+                            <div class="zn-form-group">
+                                <label>Title <span class="zn-optional">(optional)</span></label>
+                                <input type="text" name="title" placeholder="e.g. Excellent quality!" maxlength="150">
                             </div>
 
-                            <div class="form-group-review-nb">
-                                <label>Your Review <span class="required">*</span></label>
-                                <textarea name="comment"
-                                          rows="4"
-                                          placeholder="Share your experience with this product..."
-                                          minlength="10"
-                                          maxlength="2000"
-                                          required></textarea>
-                                <small class="form-hint-nb">Minimum 10 characters</small>
+                            <div class="zn-form-group">
+                                <label>Your Review <span class="zn-required">*</span></label>
+                                <textarea name="comment" rows="4" placeholder="Share your experience with this product..." minlength="10" maxlength="2000" required></textarea>
+                                <small class="zn-form-hint">Minimum 10 characters</small>
                             </div>
 
-                            <div class="form-group-review-nb">
-                                <label>Add a Photo <span class="optional">(optional)</span></label>
-                                <input type="file"
-                                       name="photo"
-                                       accept="image/*"
-                                       class="file-input-nb">
-                                <small class="form-hint-nb">JPG/PNG, max 5MB</small>
+                            <div class="zn-form-group">
+                                <label>Add a Photo <span class="zn-optional">(optional)</span></label>
+                                <input type="file" name="photo" accept="image/*" class="zn-file-input">
+                                <small class="zn-form-hint">JPG/PNG, max 5MB</small>
                             </div>
 
-                            <button type="submit" class="submit-review-btn-nb">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                Submit Review
-                            </button>
+                            <button type="submit" class="zn-submit-review"><i class="fa-solid fa-paper-plane"></i> Submit Review</button>
                         </form>
                     </div>
 
                 {% else %}
-                    <div class="write-review-box-nb unverified-nb">
+                    <div class="zn-write-review-box zn-unverified">
                         <h3><i class="fa-solid fa-lock"></i> Only Verified Buyers Can Review</h3>
-                        <p class="write-review-sub-nb">
-                            Purchase this product to share your experience.
-                        </p>
+                        <p class="zn-write-review-sub">Purchase this product to share your experience.</p>
                     </div>
                 {% endif %}
-
             {% else %}
-                <div class="write-review-box-nb unverified-nb">
+                <div class="zn-write-review-box zn-unverified">
                     <h3><i class="fa-solid fa-user"></i> Login to Review</h3>
-                    <p class="write-review-sub-nb">
-                        Please <a href="{{ url_for('login') }}" class="login-link-nb">login</a>
-                        to write a review.
-                    </p>
+                    <p class="zn-write-review-sub">Please <a href="{{ url_for('login') }}" class="zn-login-link">login</a> to write a review.</p>
                 </div>
             {% endif %}
-
         </div>
 
-
-        <div class="reviews-right-nb">
-
+        <!-- RIGHT -->
+        <div class="zn-reviews-right">
             {% if reviews and reviews|length > 0 %}
-
-                <div class="reviews-list-nb">
+                <div class="zn-reviews-list">
                     {% for review in reviews %}
-                        <div class="review-card-nb">
-
-                            <div class="review-card-header-nb">
-                                <div class="review-avatar-nb">
-                                    {{ review.user_avatar }}
-                                </div>
-                                <div class="review-author-nb">
-                                    <div class="review-author-name-nb">
+                        <div class="zn-review-card">
+                            <div class="zn-review-card-header">
+                                <div class="zn-review-avatar">{{ review.user_avatar }}</div>
+                                <div class="zn-review-author">
+                                    <div class="zn-review-author-name">
                                         {{ review.user_name }}
                                         {% if review.is_verified_purchase %}
-                                            <span class="verified-badge-nb" title="Verified Purchase">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                Verified
-                                            </span>
+                                            <span class="zn-verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
                                         {% endif %}
                                     </div>
-                                    <div class="review-date-nb">
-                                        {{ review.created_at[:10] }}
-                                    </div>
+                                    <div class="zn-review-date">{{ review.created_at[:10] }}</div>
                                 </div>
                             </div>
-
-                            <div class="review-stars-nb">
+                            <div class="zn-review-stars">
                                 {% for i in range(5) %}
-                                    {% if i < review.rating %}⭐{% else %}<span class="star-dim">⭐</span>{% endif %}
+                                    {% if i < review.rating %}<i class="fa-solid fa-star"></i>{% else %}<i class="fa-regular fa-star zn-star-dim"></i>{% endif %}
                                 {% endfor %}
                             </div>
-
-                            {% if review.title %}
-                                <h4 class="review-title-nb">{{ review.title }}</h4>
-                            {% endif %}
-
-                            <p class="review-comment-nb">{{ review.comment }}</p>
-
+                            {% if review.title %}<h4 class="zn-review-title">{{ review.title }}</h4>{% endif %}
+                            <p class="zn-review-comment">{{ review.comment }}</p>
                             {% if review.photo_url %}
-                                <div class="review-photo-nb">
+                                <div class="zn-review-photo">
                                     {% if review.photo_url.startswith('http') %}
                                         <img src="{{ review.photo_url }}" alt="Customer photo" loading="lazy">
                                     {% else %}
@@ -489,12 +366,8 @@
                                     {% endif %}
                                 </div>
                             {% endif %}
-
-                            <div class="review-footer-nb">
-                                <button type="button"
-                                        class="helpful-btn-nb"
-                                        data-review-id="{{ review.id }}"
-                                        onclick="markHelpful(this)">
+                            <div class="zn-review-footer">
+                                <button type="button" class="zn-helpful-btn" data-review-id="{{ review.id }}">
                                     <i class="fa-regular fa-thumbs-up"></i>
                                     Helpful (<span class="helpful-count">{{ review.helpful_count }}</span>)
                                 </button>
@@ -502,37 +375,27 @@
                         </div>
                     {% endfor %}
                 </div>
-
             {% else %}
-                <div class="no-reviews-nb">
-                    <div class="no-reviews-icon-nb">
-                        <i class="fa-solid fa-comment-dots"></i>
-                    </div>
+                <div class="zn-no-reviews">
+                    <div class="zn-no-reviews-icon"><i class="fa-solid fa-comment-dots"></i></div>
                     <h3>No Reviews Yet</h3>
                     <p>Be the first to share your experience!</p>
                 </div>
             {% endif %}
-
         </div>
-
     </div>
 </section>
 
-
-<!-- ==================================================
-                    MOBILE STICKY BUY BAR
-================================================== -->
-
-<div class="sticky-buy-nb">
-    <div class="sticky-price-nb">
+<!-- MOBILE STICKY BUY BAR -->
+<div class="zn-sticky-buy">
+    <div class="zn-sticky-price">
         <span>₹{{ product.price|inr }}</span>
         {% if product.old_price and product.old_price > product.price %}
             <del>₹{{ product.old_price|inr }}</del>
         {% endif %}
     </div>
-
     <button type="button"
-            class="add-cart-btn-nb add-cart sticky-cart-nb"
+            class="zn-add-cart add-cart zn-sticky-cart"
             data-id="{{ product.id }}"
             data-name="{{ product.name }}"
             data-price="{{ product.price }}"
@@ -541,120 +404,142 @@
     </button>
 </div>
 
-
-<!-- ==================================================
-                    RELATED PRODUCTS
-================================================== -->
-
+<!-- RELATED PRODUCTS -->
 {% if related_products %}
-<section class="related-nb">
-    <div class="section-header-nb">
-        <span class="section-tag-nb">You May Also Like</span>
-        <h2>Related Products</h2>
+<section class="zn-related">
+    <div class="zn-section-header">
+        <span class="zn-section-tag">YOU MAY ALSO LIKE</span>
+        <h2 class="zn-section-title">Related Products</h2>
     </div>
-
-    <div class="related-grid-nb">
+    <div class="zn-related-grid">
         {% for rp in related_products[:4] %}
-        <div class="related-card-nb">
-            <a href="/product/{{ rp.id }}">
-                <img src="{{ rp.image|product_image }}"
-                     alt="{{ rp.name }}"
-                     loading="lazy">
+        <div class="zn-related-card">
+            <a href="/product/{{ rp.id }}" class="zn-related-img">
+                <img src="{{ rp.image|product_image }}" alt="{{ rp.name }}" loading="lazy" width="300" height="375">
             </a>
             <h3><a href="/product/{{ rp.id }}">{{ rp.name }}</a></h3>
-            <p>₹{{ rp.price|inr }}
-                {% if rp.old_price %}<span>₹{{ rp.old_price|inr }}</span>{% endif %}
-            </p>
+            <p>₹{{ rp.price|inr }} {% if rp.old_price %}<span>₹{{ rp.old_price|inr }}</span>{% endif %}</p>
         </div>
         {% endfor %}
     </div>
 </section>
 {% endif %}
 
-
-<!-- ==================================================
-                    RECENTLY VIEWED SECTION
-================================================== -->
-
-<section class="recently-viewed-section" style="padding: 40px 8%; background: #faf8f5; border-top: 1px solid #e8e2d9;">
-    <h2 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px; color: #1a1a1a;">Recently Viewed</h2>
-    <div id="recently-viewed-container" class="recent-viewed-grid-nb"></div>
+<!-- RECENTLY VIEWED -->
+<section class="zn-recently-viewed">
+    <h2 class="zn-section-title" style="text-align:left;font-size:1.5rem;margin-bottom:1.25rem;">Recently Viewed</h2>
+    <div id="recently-viewed-container" class="zn-recent-grid"></div>
 </section>
 
 {% endblock %}
 
-
 {% block extra_scripts %}
 <script>
-    /* ============ IMAGE GALLERY ============ */
-    function changeImage(thumb) {
-        var imgSrc = thumb.dataset.img;
-        if (imgSrc) {
-            document.getElementById('main-image').src = imgSrc;
-            document.querySelectorAll('.thumb-nb').forEach(function(t) {
-                t.classList.remove('active');
-            });
-            thumb.classList.add('active');
-        }
+    /* Thumbnails */
+    document.querySelectorAll('.zn-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+            var imgSrc = this.dataset.img;
+            if (imgSrc) {
+                document.getElementById('main-image').src = imgSrc;
+                document.querySelectorAll('.zn-thumb').forEach(function (t) { t.classList.remove('active'); });
+                this.classList.add('active');
+            }
+        });
+    });
+
+    /* Size */
+    document.querySelectorAll('.zn-size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.zn-size-btn').forEach(function (b) { b.classList.remove('active'); });
+            this.classList.add('active');
+            document.getElementById('selected-size-nb').textContent = this.dataset.size;
+        });
+    });
+
+    /* Quantity */
+    document.querySelectorAll('.zn-qty-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById('quantity');
+            var val = parseInt(input.value) || 1;
+            val += parseInt(this.dataset.qty);
+            if (val < 1) val = 1;
+            if (val > 10) val = 10;
+            input.value = val;
+        });
+    });
+
+    /* Buy Now */
+    var buyNowBtn = document.getElementById('zn-buy-now');
+    if (buyNowBtn) {
+        buyNowBtn.addEventListener('click', function () {
+            var addCartBtn = document.querySelector('.add-cart');
+            if (addCartBtn && typeof addToCart === 'function') {
+                addToCart(addCartBtn);
+                setTimeout(function () { window.location.href = '/cart'; }, 500);
+            }
+        });
     }
 
-    /* ============ COLOR SELECTOR (WITH IMAGE CHANGE) ============ */
+    /* Colors */
     function selectColor(el) {
-        document.querySelectorAll('.color-nb').forEach(function(c) {
-            c.classList.remove('active');
-        });
+        document.querySelectorAll('.zn-color-option').forEach(function (c) { c.classList.remove('active'); });
         el.classList.add('active');
         document.getElementById('selected-color-nb').textContent = el.dataset.color;
-
-        // Image change logic
-        const newImageUrl = el.dataset.image;
-        const mainImage = document.getElementById('main-image');
-        
+        var newImageUrl = el.dataset.image;
+        var mainImage = document.getElementById('main-image');
         if (newImageUrl && mainImage) {
             mainImage.style.opacity = '0.5';
-            setTimeout(() => {
+            setTimeout(function () {
                 mainImage.src = newImageUrl;
                 mainImage.style.opacity = '1';
             }, 150);
         }
     }
 
-    /* ============ SIZE SELECTOR ============ */
-    function selectSize(btn) {
-        document.querySelectorAll('.size-btn-nb').forEach(function(b) {
-            b.classList.remove('active');
+    function initColors() {
+        var container = document.getElementById('color-options-container');
+        if (!container) return;
+
+        var colorImages = {};
+        var colorImagesData = document.getElementById('color-images-data');
+        try {
+            if (colorImagesData) colorImages = JSON.parse(colorImagesData.textContent);
+        } catch (e) { console.error("Color images parse error", e); }
+
+        var defaultColors = ["black", "white", "blue", "gold"];
+        var productColors = "{{ product.colors }}".toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+        var colors = productColors.length > 0 ? productColors : defaultColors;
+        var first = true;
+
+        colors.forEach(function (color) {
+            var colorLower = color.toLowerCase();
+            var imgUrl = '';
+            if (colorImages && colorImages[colorLower]) {
+                var path = colorImages[colorLower];
+                if (!path.startsWith('http') && !path.startsWith('/')) path = '/static/' + path;
+                imgUrl = path;
+            }
+            var span = document.createElement('span');
+            span.className = 'zn-color-option';
+            span.style.backgroundColor = colorLower;
+            span.dataset.color = color.charAt(0).toUpperCase() + color.slice(1);
+            if (imgUrl) span.dataset.image = imgUrl;
+            span.title = span.dataset.color;
+            if (first) {
+                span.classList.add('active');
+                document.getElementById('selected-color-nb').textContent = span.dataset.color;
+                first = false;
+            }
+            span.addEventListener('click', function () { selectColor(this); });
+            container.appendChild(span);
         });
-        btn.classList.add('active');
-        document.getElementById('selected-size-nb').textContent = btn.dataset.size;
     }
 
-    /* ============ QUANTITY ============ */
-    function changeQty(delta) {
-        var input = document.getElementById('quantity');
-        var val = parseInt(input.value) || 1;
-        val += delta;
-        if (val < 1) val = 1;
-        if (val > 10) val = 10;
-        input.value = val;
-    }
-
-    /* ============ BUY NOW ============ */
-    function buyNow() {
-        var addCartBtn = document.querySelector('.add-cart');
-        if (addCartBtn) {
-            addToCart(addCartBtn);
-            setTimeout(function() {
-                window.location.href = '/cart';
-            }, 500);
-        }
-    }
-
-    /* ============ STAR RATING INPUT ============ */
+    /* Star rating input */
     function setRating(value) {
         var input = document.getElementById('ratingInput');
         if (input) input.value = value;
-
-        document.querySelectorAll('.star-btn-nb').forEach(function(btn, idx) {
+        document.querySelectorAll('.zn-star-btn').forEach(function (btn, idx) {
             var star = btn.querySelector('i');
             if (idx < value) {
                 star.classList.remove('fa-regular');
@@ -667,104 +552,49 @@
             }
         });
     }
+    document.querySelectorAll('.zn-star-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setRating(parseInt(this.dataset.value)); });
+    });
 
-    /* ============ MARK HELPFUL (AJAX) ============ */
-    function markHelpful(btn) {
-        var reviewId = btn.getAttribute('data-review-id');
-        if (!reviewId) return;
-
-        fetch('/review/' + reviewId + '/helpful', {
-            method: 'POST',
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        })
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-            if (data.success) {
-                var countEl = btn.querySelector('.helpful-count');
-                if (countEl) countEl.textContent = data.count;
-                btn.disabled = true;
-                btn.classList.add('voted');
-            }
-        })
-        .catch(function(err) {
-            console.error('Helpful vote error:', err);
+    /* Helpful */
+    document.querySelectorAll('.zn-helpful-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var reviewId = this.getAttribute('data-review-id');
+            if (!reviewId) return;
+            var self = this;
+            fetch('/review/' + reviewId + '/helpful', {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            }).then(function (res) { return res.json(); })
+              .then(function (data) {
+                  if (data.success) {
+                      var countEl = self.querySelector('.helpful-count');
+                      if (countEl) countEl.textContent = data.count;
+                      self.disabled = true;
+                      self.classList.add('voted');
+                  }
+              })
+              .catch(function (err) { console.error('Helpful vote error:', err); });
         });
-    }
+    });
 
-    /* ============ APPLY BAR WIDTHS (from data-width) ============ */
-    function applyBarWidths() {
-        document.querySelectorAll('.bar-fill-nb[data-width]').forEach(function(el) {
-            var w = parseFloat(el.getAttribute('data-width')) || 0;
-            el.style.width = w + '%';
+    /* Bar widths */
+    document.querySelectorAll('.zn-bar-fill[data-width]').forEach(function (el) {
+        var w = parseFloat(el.getAttribute('data-width')) || 0;
+        el.style.width = w + '%';
+    });
+
+    /* Delete confirmation */
+    document.querySelectorAll('.zn-inline-form[data-confirm]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+            if (!confirm(this.dataset.confirm)) e.preventDefault();
         });
-    }
+    });
 
-    /* ============ INITIALIZE COLORS ============ */
-    function initColors() {
-        const container = document.getElementById('color-options-container');
-        if (!container) return;
-        
-        const colorImagesData = document.getElementById('color-images-data');
-        let colorImages = {};
-        try {
-            if (colorImagesData) colorImages = JSON.parse(colorImagesData.textContent);
-        } catch(e) { console.error("Color images parse error", e); }
-
-        // Default colors agar backend se color_list nahi aayi hai
-        const defaultColors = ["black", "white", "blue", "gold"];
-        // Humare pass Jinja mein product.colors string hai
-        const productColors = "{{ product.colors }}".toLowerCase().split(',').map(s => s.trim()).filter(s => s);
-        
-        const colors = productColors.length > 0 ? productColors : defaultColors;
-        let first = true;
-
-        colors.forEach(color => {
-            const colorLower = color.toLowerCase();
-            let imgUrl = '';
-            
-            if (colorImages && colorImages[colorLower]) {
-                // Agar json mein image hai, toh usko use karo
-                let path = colorImages[colorLower];
-                if (!path.startsWith('http') && !path.startsWith('/')) {
-                    path = '/static/' + path;
-                }
-                imgUrl = path;
-            }
-            
-            const span = document.createElement('span');
-            span.className = `color-nb ${colorLower}-nb`;
-            span.dataset.color = color.charAt(0).toUpperCase() + color.slice(1);
-            if (imgUrl) span.dataset.image = imgUrl;
-            span.title = span.dataset.color;
-            
-            if (first) {
-                span.classList.add('active');
-                document.getElementById('selected-color-nb').textContent = span.dataset.color;
-                first = false;
-            }
-            
-            span.onclick = function() { selectColor(this); };
-            container.appendChild(span);
-        });
-    }
-
-    /* ============ INIT ============ */
-    document.addEventListener('DOMContentLoaded', function() {
+    /* Init */
+    document.addEventListener('DOMContentLoaded', function () {
         initColors();
-
-        if (document.getElementById('ratingInput')) {
-            setRating(5);
-        }
-
-        applyBarWidths();
-
-        document.querySelectorAll('a[href="#reviews"]').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                var el = document.getElementById('reviews');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
+        if (document.getElementById('ratingInput')) setRating(5);
     });
 </script>
 {% endblock %}
