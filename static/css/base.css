@@ -583,3 +583,248 @@ section {
 /* =====================================================
    END — base.css v2.0 (CLEANED)
 ===================================================== */
+/* ============ ZENITH BRAND STYLES ============ */
+:root {
+    --zn-orange: #FF5A1F;
+    --zn-green: #1F7A4D;
+    --zn-black: #111111;
+    --zn-cream: #F7F4EE;
+    --zn-gray: #6B6B6B;
+    --zn-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Section header */
+.zn-section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.zn-section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+}
+.zn-tag-street {
+    background: var(--zn-orange);
+    color: #fff;
+}
+.zn-section-title {
+    font-family: var(--zn-font);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--zn-black);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+/* Product grid */
+.zn-products {
+    padding: 4rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--zn-cream);
+}
+.zn-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+.zn-product-card {
+    position: relative;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.zn-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.zn-badge-sale {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--zn-orange);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.05em;
+    z-index: 2;
+}
+.zn-wishlist-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.9);
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.zn-product-img-wrap {
+    display: block;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: var(--zn-cream);
+}
+.zn-product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.zn-product-card:hover .zn-product-img-wrap img {
+    transform: scale(1.05);
+}
+.zn-quick-add-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.zn-product-card:hover .zn-quick-add-wrap {
+    opacity: 1;
+    transform: translateY(0);
+}
+.zn-quick-add {
+    width: 100%;
+    padding: 0.7rem;
+    background: var(--zn-black);
+    color: #fff;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+.zn-product-info {
+    padding: 1rem;
+}
+.zn-product-name {
+    font-family: var(--zn-font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+.zn-product-name a {
+    color: var(--zn-black);
+    text-decoration: none;
+}
+.zn-product-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.zn-price-current {
+    font-weight: 700;
+    color: var(--zn-black);
+}
+.zn-price-old {
+    font-size: 0.85rem;
+    color: var(--zn-gray);
+    text-decoration: line-through;
+}
+.zn-view-all-wrap {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+.zn-view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    background: var(--zn-black);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    transition: background 0.2s ease;
+}
+.zn-view-all-btn:hover {
+    background: var(--zn-orange);
+}
+
+/* Brand Story */
+.zn-story {
+    background: var(--zn-black);
+    color: #fff;
+    padding: 4rem 1.5rem;
+}
+.zn-story-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.zn-story-image img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+}
+.zn-story-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--zn-orange);
+    margin-bottom: 0.75rem;
+}
+.zn-story-title {
+    font-family: var(--zn-font);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.02em;
+}
+.zn-story-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    margin: 0 0 1rem;
+}
+.zn-story-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.85rem 1.75rem;
+    background: var(--zn-orange);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+}
+.zn-story-btn:hover {
+    background: #fff;
+    color: var(--zn-black);
+}
+
+@media (max-width: 768px) {
+    .zn-story-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .zn-products {
+        padding: 3rem 1rem;
+    }
+}

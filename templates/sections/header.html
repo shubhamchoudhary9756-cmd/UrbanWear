@@ -1,14 +1,7 @@
 <!-- ==================================================
                     MAIN HEADER
-                    [☰]   [ZENITH]   [🔍] [🛍️]
 ================================================== -->
-<style>
-    /* Dropdown hamesha header ke neeche se khule */
-    .main-header .main-nav ul li.has-mega { position: static; }
-    .main-header .main-nav ul li.has-mega > a { padding-top: 34px; padding-bottom: 34px; }
-    .main-header .mega-menu { position: absolute; top: 100%; }
-</style>
-<header class="main-header">
+<header class="main-header" id="main-header">
 
     <!-- Hamburger (Mobile only) -->
     <button class="hamburger-menu" id="hamburger-btn" aria-label="Open menu">
@@ -17,37 +10,17 @@
 
     <!-- ZENITH HEADER LOGO -->
     <a href="/" class="zenith-logo-header" aria-label="Zenith Home">
-
-        <!-- Mountain SVG -->
         <svg class="zenith-header-mountain"
              viewBox="0 0 800 240"
              xmlns="http://www.w3.org/2000/svg"
              preserveAspectRatio="xMidYMid meet"
              aria-hidden="true">
-            <defs>
-                <linearGradient id="goldGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#D4AF37"/>
-                    <stop offset="50%" stop-color="#F4E5A1"/>
-                    <stop offset="100%" stop-color="#B8945A"/>
-                </linearGradient>
-                <linearGradient id="goldGradHeaderDark" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#B8945A"/>
-                    <stop offset="50%" stop-color="#D4AF37"/>
-                    <stop offset="100%" stop-color="#8B6F3F"/>
-                </linearGradient>
-            </defs>
-            <path d="M290 155 L355 95 L380 130 L360 130 L330 160 Z"
-                  fill="url(#goldGradHeaderDark)" opacity="0.85"/>
-            <path d="M510 155 L445 95 L420 130 L440 130 L470 160 Z"
-                  fill="url(#goldGradHeaderDark)" opacity="0.85"/>
-            <path d="M400 55 L440 130 L400 110 Z"
-                  fill="url(#goldGradHeaderDark)"/>
-            <path d="M400 55 L440 130 L455 155 L400 110 L400 55 Z"
-                  fill="url(#goldGradHeader)"/>
-            <path d="M400 55 L400 110 L380 135 L370 155 L400 110 Z"
-                  fill="url(#goldGradHeader)" opacity="0.9"/>
-            <path d="M370 155 L400 110 L430 155 L400 155 Z"
-                  fill="url(#goldGradHeaderDark)" opacity="0.7"/>
+            <path d="M290 155 L355 95 L380 130 L360 130 L330 160 Z" fill="#FF5A1F" opacity="0.7"/>
+            <path d="M510 155 L445 95 L420 130 L440 130 L470 160 Z" fill="#FF5A1F" opacity="0.7"/>
+            <path d="M400 55 L440 130 L400 110 Z" fill="#FF5A1F"/>
+            <path d="M400 55 L440 130 L455 155 L400 110 L400 55 Z" fill="#111111"/>
+            <path d="M400 55 L400 110 L380 135 L370 155 L400 110 Z" fill="#111111" opacity="0.85"/>
+            <path d="M370 155 L400 110 L430 155 L400 155 Z" fill="#FF5A1F" opacity="0.5"/>
         </svg>
 
         <span class="zenith-header-text">ZENITH</span>
@@ -57,7 +30,6 @@
     <!-- MAIN NAVIGATION: NEW / MEN / WOMEN -->
     <nav class="main-nav" aria-label="Main navigation">
         <ul>
-
             <li><a href="/products?filter=new">New</a></li>
 
             <!-- MEN -->
@@ -80,7 +52,7 @@
                             <a href="/products?category=men&col=core&type=chino">Chinos</a>
                         </div>
                         <div class="mega-image">
-                            <img src="{{ url_for('static', filename='images/categories/men.jpg') }}" alt="Men" loading="lazy">
+                            <img src="{{ url_for('static', filename='images/categories/men.jpg') }}" alt="Men Street and Core" loading="lazy">
                             <span>Street &amp; Core</span>
                         </div>
                     </div>
@@ -107,7 +79,7 @@
                             <a href="/products?category=women&col=core&type=trouser">Trousers</a>
                         </div>
                         <div class="mega-image">
-                            <img src="{{ url_for('static', filename='images/categories/women.jpg') }}" alt="Women" loading="lazy">
+                            <img src="{{ url_for('static', filename='images/categories/women.jpg') }}" alt="Women Street and Core" loading="lazy">
                             <span>Street &amp; Core</span>
                         </div>
                     </div>
@@ -120,14 +92,11 @@
                 {% endif %}
                 <li><a href="/orders">Orders</a></li>
             {% endif %}
-
         </ul>
     </nav>
 
     <!-- HEADER ICONS -->
     <div class="header-icons">
-
-        <!-- Search -->
         <button class="icon-btn" id="search-btn" title="Search" aria-label="Search">
             <i class="fa-solid fa-magnifying-glass"></i>
         </button>
@@ -145,18 +114,15 @@
             </a>
         {% endif %}
 
-        <!-- 🆕 FIXED: Wishlist Icon with correct badge span -->
         <a href="/wishlist" class="icon-btn wishlist-header-icon" title="Wishlist" aria-label="Wishlist">
             <i class="fa-regular fa-heart"></i>
             <span id="wishlist-count" class="header-badge">0</span>
         </a>
 
-        <!-- 🆕 FIXED: Cart Icon with correct badge span -->
         <a href="/cart" class="icon-btn cart-icon" title="Cart" aria-label="Cart">
             <i class="fa-solid fa-shopping-bag"></i>
             <span id="cart-count" class="header-badge">0</span>
         </a>
-
     </div>
 
 </header>
